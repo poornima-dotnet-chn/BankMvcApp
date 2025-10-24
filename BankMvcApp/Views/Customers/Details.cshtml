@@ -1,0 +1,43 @@
+﻿@model BankMvcApp.Models.Customer
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<h2>Customer Details</h2>
+
+<div>
+    <h4>@Model.Name (@Model.AccountNumber)</h4>
+    <p>Balance: @Model.Balance.ToString("C")</p>
+</div>
+
+<h4>Transactions</h4>
+@if (Model.Transactions.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model.Transactions.OrderByDescending(x => x.Date))
+            {
+                <tr>
+                    <td>@t.Date.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@t.Type</td>
+                    <td>@t.Amount.ToString("C")</td>
+                    <td>@t.Remarks</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No transactions yet.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-2">Back</a>

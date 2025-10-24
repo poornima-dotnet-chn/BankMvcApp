@@ -1,0 +1,10 @@
+﻿@model BankMvcApp.Models.Customer
+@{
+    ViewData["Title"] = "Balance";
+}
+
+<h2>Current Balance for @Model.Name (@Model.AccountNumber)</h2>
+
+<p>Balance: <strong>@Model.Balance.ToString("C")</strong></p>
+
+<a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary mt-2">Back</a>

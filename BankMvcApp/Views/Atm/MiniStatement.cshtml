@@ -1,0 +1,38 @@
+﻿@model IEnumerable<BankMvcApp.Models.AccountTransaction>
+@{
+    var cust = ViewBag.Customer;
+    ViewData["Title"] = "Mini Statement";
+}
+
+<h2>Mini Statement - @cust?.Name (@cust?.AccountNumber)</h2>
+
+@if (Model.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Date.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@t.Type</td>
+                    <td>@t.Amount.ToString("C")</td>
+                    <td>@t.Remarks</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No transactions found.</p>
+}
+
+<a asp-controller="Customers" asp-action="Details" asp-route-id="@cust?.Id" class="btn btn-secondary mt-2">Back</a>

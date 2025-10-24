@@ -1,0 +1,14 @@
+﻿@model BankMvcApp.Models.Customer
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+
+<h2>Delete Customer</h2>
+
+<h4>Are you sure you want to delete @Model.Name (@Model.AccountNumber)?</h4>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger mt-2">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Cancel</a>
+</form>

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BankMvcApp.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<h2>Customers</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add Customer</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Account Number</th>
+            <th>Balance</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.Name</td>
+                <td>@customer.AccountNumber</td>
+                <td>@customer.Balance.ToString("C")</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@customer.Id">Details</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@customer.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@customer.Id">Delete</a>
+                    <a class="btn btn-success btn-sm" asp-controller="Atm" asp-action="Deposit" asp-route-id="@customer.Id">Deposit</a>
+                    <a class="btn btn-success btn-sm" asp-controller="Atm" asp-action="Withdraw" asp-route-id="@customer.Id">Withdraw</a>
+                    <a class="btn btn-secondary btn-sm" asp-controller="Atm" asp-action="Balance" asp-route-id="@customer.Id">Balance</a>
+                    <a class="btn btn-dark btn-sm" asp-controller="Atm" asp-action="MiniStatement" asp-route-id="@customer.Id">Mini Statement</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
